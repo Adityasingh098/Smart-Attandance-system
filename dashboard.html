@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rural Smart Attendance System</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #f4f2fa;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 230px;
+      background-color: #6c5ce7;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 30px;
+      box-shadow: 2px 0 8px rgba(0,0,0,0.1);
+    }
+
+    .sidebar h2 {
+      margin-bottom: 30px;
+      font-size: 18px;
+    }
+
+    .menu a {
+      display: block;
+      width: 100%;
+      color: white;
+      text-decoration: none;
+      padding: 12px 0;
+      text-align: center;
+      transition: background 0.3s;
+      border-radius: 6px;
+    }
+
+    .menu a:hover {
+      background-color: #5946d2;
+    }
+
+    /* Main Section */
+    .main-content {
+      flex: 1;
+      padding: 30px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: white;
+      padding: 15px 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: #6c5ce7;
+    }
+
+    main {
+      margin-top: 30px;
+    }
+
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 25px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 25px 15px;
+      border-radius: 15px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+      text-align: center;
+      transition: all 0.3s;
+      cursor: pointer;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      background-color: #eceaff;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      color: #6c5ce7;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 13px;
+      color: #555;
+    }
+
+    /* Attendance Table */
+    #attendance-section {
+      display: none;
+      margin-top: 30px;
+    }
+
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      background-color: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    th, td {
+      text-align: center;
+      padding: 12px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #6c5ce7;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f1f1f1;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: #6c5ce7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #5946d2;
+    }
+
+    footer {
+      text-align: center;
+      padding: 10px;
+      background-color: #6c5ce7;
+      color: white;
+      margin-top: 40px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <h2>📚 Smart School</h2>
+    <div class="menu">
+      <a href="#" id="homeLink">🏠 Dashboard</a>
+      <a href="#" id="attendanceLink">📋 Attendance</a>
+      <a href="#">👨‍🎓 Students</a>
+      <a href="#">📊 Reports</a>
+      <a href="#">⚙️ Settings</a>
+      <a href="#">🚪 Logout</a>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <header>
+      <h1>Rural Smart Attendance System</h1>
+      <p>Welcome, Teacher 👩‍🏫</p>
+    </header>
+
+    <main>
+      <!-- Dashboard Section -->
+      <section id="dashboard-section">
+        <div class="dashboard">
+          <div class="card" id="cameraCard">
+            <h3>📷 Mark Attendance (Camera)</h3>
+            <p>Use facial recognition to mark attendance.</p>
+          </div>
+          <div class="card" id="attendanceCard">
+            <h3>📋 View Attendance</h3>
+            <p>Check today’s attendance records.</p>
+          </div>
+          <div class="card">
+            <h3>👨‍🎓 Student Info</h3>
+            <p>View or edit student details.</p>
+          </div>
+          <div class="card">
+            <h3>📝 Leave Requests</h3>
+            <p>Approve or reject student leave requests.</p>
+          </div>
+          <div class="card">
+            <h3>📈 Class Performance</h3>
+            <p>Analyze attendance & participation trends.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Attendance Section -->
+      <section id="attendance-section">
+        <h2>📋 Attendance Records</h2>
+        <table>
+          <tr>
+            <th>Roll No</th>
+            <th>Student Name</th>
+            <th>Status</th>
+            <th>Time</th>
+          </tr>
+          <tr><td>01</td><td>Ravi Kumar</td><td>✅ Present</td><td>09:05 AM</td></tr>
+          <tr><td>02</td><td>Priya Sharma</td><td>❌ Absent</td><td>--</td></tr>
+          <tr><td>03</td><td>Ankit Raj</td><td>✅ Present</td><td>09:08 AM</td></tr>
+          <tr><td>04</td><td>Manisha Devi</td><td>✅ Present</td><td>09:06 AM</td></tr>
+          <tr><td>05</td><td>Rohit Yadav</td><td>❌ Absent</td><td>--</td></tr>
+        </table>
+        <button id="back-btn">⬅ Back to Dashboard</button>
+      </section>
+    </main>
+
+    
+  </div>
+
+  <script>
+    const cameraCard = document.getElementById("cameraCard");
+    const attendanceCard = document.getElementById("attendanceCard");
+    const backBtn = document.getElementById("back-btn");
+    const dashboard = document.getElementById("dashboard-section");
+    const attendance = document.getElementById("attendance-section");
+    const homeLink = document.getElementById("homeLink");
+    const attendanceLink = document.getElementById("attendanceLink");
+
+    cameraCard.addEventListener("click", () => {
+      alert("📷 Facial Recognition module is under development!");
+    });
+
+    attendanceCard.addEventListener("click", showAttendance);
+    attendanceLink.addEventListener("click", showAttendance);
+
+    function showAttendance() {
+      dashboard.style.display = "none";
+      attendance.style.display = "block";
+    }
+
+    homeLink.addEventListener("click", () => {
+      dashboard.style.display = "block";
+      attendance.style.display = "none";
+    });
+
+    backBtn.addEventListener("click", () => {
+      attendance.style.display = "none";
+      dashboard.style.display = "block";
+    });
+  </script>
+</body>
+</html>
+
